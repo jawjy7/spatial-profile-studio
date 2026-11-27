@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "title": "Spatial Profile Studio",
+  "source": {
+    "spatialNorms": "De Beni et al. (2014), campione 20-29 anni",
+    "bigFiveNorms": "Valori normativi forniti dal corso",
+    "subject": "L."
+  },
+  "levels": [
+    { "label": "Molto basso", "synonyms": ["molto poco"], "min": null, "minInclusive": true, "max": -1.5, "maxInclusive": true },
+    { "label": "Moderatamente basso", "synonyms": ["abbastanza poco"], "min": -1.5, "minInclusive": false, "max": -1, "maxInclusive": true },
+    { "label": "Nella media", "synonyms": ["moderatamente"], "min": -1, "minInclusive": false, "max": 1, "maxInclusive": false },
+    { "label": "Moderatamente alto", "synonyms": ["abbastanza alto"], "min": 1, "minInclusive": true, "max": 1.5, "maxInclusive": false },
+    { "label": "Molto alto", "synonyms": ["molto elevato"], "min": 1.5, "minInclusive": true, "max": null, "maxInclusive": true }
+  ],
+  "questionnaires": {
+    "QAS": {
+      "label": "Questionario di ansia spaziale",
+      "fullLabel": "QAS · Questionario di ansia spaziale",
+      "scale": { "min": 1, "max": 6, "labels": ["Nessuna", "pochissima", "poca", "abbastanza", "molta", "moltissima"] },
+      "factors": [
+        { "key": "QAS_ANX", "label": "Ansia spaziale", "shortLabel": "Ansia", "items": ["1", "2", "3", "4", "5", "6", "7", "8"], "norm": { "mean": 20.15, "sd": 6.54 } }
+      ],
+      "items": [
+        { "id": "1", "label": "1", "text": "Raggiungere il luogo di un appuntamento in una zona della città che non le è familiare", "reverse": false, "answer": 4 },
+        { "id": "2", "label": "2", "text": "Sapersi muovere in un ambiente che conosce poco (ad es. centro commerciale)", "reverse": false, "answer": 2 },
+        { "id": "3", "label": "3", "text": "Trovare la strada per uscire da un edificio complesso (ad es. molti uffici) che ha visitato per la prima volta", "reverse": false, "answer": 1 },
+        { "id": "4", "label": "4", "text": "Tornare indietro in una zona che conosce, dopo essersi reso/a conto di aver sbagliato strada ed essersi perso/a", "reverse": false, "answer": 4 },
+        { "id": "5", "label": "5", "text": "Uscire da un ipermercato dove è stato/a per la prima volta e decidere che direzione prendere per tornare a casa", "reverse": false, "answer": 1 },
+        { "id": "6", "label": "6", "text": "Localizzare la sua auto in un grande parcheggio", "reverse": false, "answer": 1 },
+        { "id": "7", "label": "7", "text": "Quando si trova all’interno di un edificio indicare la direzione di un posto all’esterno che qualcuno le ha chiesto", "reverse": false, "answer": 2 },
+        { "id": "8", "label": "8", "text": "Trovare una nuova strada che potrebbe essere una scorciatoia senza avere a disposizione una mappa", "reverse": false, "answer": 2 }
+      ]
+    },
+    "QACO": {
+      "label": "Atteggiamento verso i compiti di orientamento",
+      "fullLabel": "QACO · Atteggiamento verso i compiti di orientamento",
+      "scale": { "min": 1, "max": 6, "labels": ["molto falso", "falso", "un po’ falso", "abbastanza vero", "vero", "completamente vero"] },
+      "factors": [
+        { "key": "QACO_EXPLORE", "label": "Piacere di esplorare", "shortLabel": "Esplorare", "items": ["1", "2", "5", "6", "9"], "norm": { "mean": 18.52, "sd": 4.83 } },
+        { "key": "QACO_FAMILIAR", "label": "Piacere del noto", "shortLabel": "Noto", "items": ["3", "4", "7", "8", "10"], "norm": { "mean": 16.56, "sd": 5.15 } }
+      ],
+      "items": [
+        { "id": "1", "label": "1", "text": "In viaggio aiuto chi guida indicando la direzione e/o consultando la cartina", "reverse": false, "answer": 5 },
+        { "id": "2", "label": "2", "text": "Se la prima volta vado in un luogo accompagnato/a da altri, so che poi riuscirei a tornarci da solo/a", "reverse": false, "answer": 6 },
+        { "id": "3", "label": "3", "text": "L’idea di visitare da solo/a posti lontani e sconosciuti mi mette in ansia", "reverse": false, "answer": 2 },
+        { "id": "4", "label": "4", "text": "Quando vedo una strada nuova evito di percorrerla perché non so dove porta", "reverse": false, "answer": 2 },
+        { "id": "5", "label": "5", "text": "Penso che con strumenti adeguati (ad es. cartine e bussola) sarei in grado di orientarmi in posti sconosciuti", "reverse": false, "answer": 6 },
+        { "id": "6", "label": "6", "text": "Mi piace trovare strade nuove per raggiungere luoghi familiari o posti noti", "reverse": false, "answer": 6 },
+        { "id": "7", "label": "7", "text": "L’idea di cercare una strada in un luogo/città non familiare mi mette a disagio", "reverse": false, "answer": 1 },
+        { "id": "8", "label": "8", "text": "Quando vado in una città nuova ho paura di perdermi", "reverse": false, "answer": 2 },
+        { "id": "9", "label": "9", "text": "Quando mi sposto da una città all’altra riesco ad immaginare la posizione della città di destinazione rispetto a quella di partenza", "reverse": false, "answer": 6 },
+        { "id": "10", "label": "10", "text": "Quando sono in viaggio o sto visitando una città nuova mi piace lasciarmi guidare dagli altri", "reverse": false, "answer": 2 }
+      ]
+    },
+    "QOS": {
+      "label": "Questionario sull’orientamento spaziale",
+      "fullLabel": "QOS · Questionario sull’orientamento spaziale",
+      "scale": { "min": 1, "max": 5, "labels": ["per niente", "poco", "abbastanza", "molto", "moltissimo"] },
+      "cityPrompt": "Pensi ad una città che non le sia troppo famigliare. Scriva il nome…",
+      "factors": [
+        { "key": "QOS_SODS", "label": "Senso di orientamento – rappresentazione survey", "shortLabel": "SoD-S", "items": ["1", "2c", "4a", "7", "8"], "norm": { "mean": 16.35, "sd": 4.5 } },
+        { "key": "QOS_SV", "label": "Rappresentazione visuo-spaziale (visiva-Route)", "shortLabel": "S-V", "items": ["2a", "2b", "4b", "4c"], "norm": { "mean": 14.02, "sd": 2.55 } },
+        { "key": "QOS_PC", "label": "Conoscenza e uso dei punti cardinali", "shortLabel": "PC", "items": ["5", "6", "9"], "norm": { "mean": 7.49, "sd": 3.14 } }
+      ],
+      "items": [
+        { "id": "1", "label": "1", "moodle": "1", "text": "Si ritiene una persona che ha un buon senso dell’orientamento?", "reverse": false, "answer": 5 },
+        { "id": "2a", "label": "2a", "moodle": "2", "stem": "Provi a riflettere sul suo modo di orientarsi nei diversi ambienti che la circondano. Si descriverebbe come:", "text": "una persona che si orienta in un ambiente considerando i percorsi che conosce e i passaggi da un punto all’altro", "reverse": false, "answer": 5 },
+        { "id": "2b", "label": "2b", "moodle": "3", "stem": "Provi a riflettere sul suo modo di orientarsi nei diversi ambienti che la circondano. Si descriverebbe come:", "text": "una persona che si ritrova cercando punti di riferimento noti (edifici o luoghi particolari, monumenti, ecc…)", "reverse": false, "answer": 5 },
+        { "id": "2c", "label": "2c", "moodle": "4", "stem": "Provi a riflettere sul suo modo di orientarsi nei diversi ambienti che la circondano. Si descriverebbe come:", "text": "una persona che cerca di farsi una mappa mentale dello spazio", "reverse": false, "answer": 5 },
+        { "id": "4a", "label": "4a", "moodle": "5", "stem": "Pensi ad una città che non le sia troppo famigliare. Scriva il nome… Ora cerchi di classificare la sua rappresentazione di questa città:", "text": "rappresentazione “dall’alto”, cioè una rappresentazione tipo mappa", "reverse": false, "answer": 5 },
+        { "id": "4b", "label": "4b", "moodle": "6", "stem": "Pensi ad una città che non le sia troppo famigliare. Scriva il nome… Ora cerchi di classificare la sua rappresentazione di questa città:", "text": "rappresentazione topografica, cioè basata sul ricordo di percorsi", "reverse": false, "answer": 4 },
+        { "id": "4c", "label": "4c", "moodle": "7", "stem": "Pensi ad una città che non le sia troppo famigliare. Scriva il nome… Ora cerchi di classificare la sua rappresentazione di questa città:", "text": "rappresentazione visiva, cioè basata sul ricordo di punti di riferimento (per esempio monumenti, incroci, edifici, scale ecc…)", "reverse": false, "answer": 4 },
+        { "id": "5", "label": "5", "moodle": "8", "text": "Quando si trova in un ambiente naturale aperto (in campagna, in montagna o al mare) le viene spontaneo individuare i punti cardinali, cioè dove sono il nord, il sud, l’ovest e l’est?", "reverse": false, "answer": 1 },
+        { "id": "6", "label": "6", "moodle": "9", "text": "Quando si trova nella sua città le viene spontaneo individuare i punti cardinali, cioè sa subito qual è il nord, il sud, l’ovest e l’est?", "reverse": false, "answer": 5 },
+        { "id": "7", "label": "7", "moodle": "10", "text": "Quando si trova all’interno di un edificio complesso (grande magazzino, museo, ecc...) le accade spontaneamente e con facilità di pensare alla direzione verso cui è orientato/a rispetto alla struttura dell’edificio e all’ambiente esterno?", "reverse": false, "answer": 3 },
+        { "id": "8", "label": "8", "moodle": "11", "text": "Mentre è all’interno di un edificio riesce a visualizzare con facilità cosa c’è esternamente nella direzione verso cui stai guardando?", "reverse": false, "answer": 3 },
+        { "id": "9", "label": "9", "moodle": "12", "text": "Se si trova in un luogo aperto e deve indicare la posizione di un punto cardinale (nord-sud-est-ovest) la indica con facilità", "reverse": false, "answer": 2 }
+      ]
+    }
+  },
+  "bigFive": {
+    "label": "Big Five Inventory (BFI)",
+    "scale": { "min": 1, "max": 5, "labels": ["In disaccordo fortemente", "Un po’ in disaccordo", "Né d’accordo né in disaccordo", "Un po’ d’accordo", "D’accordo fortemente"] },
+    "dimensions": [
+      { "key": "BFI_E", "label": "Estroversione", "shortLabel": "Es", "norm": { "mean": 3.14, "sd": 0.84 }, "items": ["1", "6", "11", "16", "21", "26", "31", "36"] },
+      { "key": "BFI_A", "label": "Amicalità", "shortLabel": "Am", "norm": { "mean": 3.77, "sd": 0.59 }, "items": ["2", "7", "12", "17", "22", "27", "32", "37", "42"] },
+      { "key": "BFI_C", "label": "Coscienziosità", "shortLabel": "Co", "norm": { "mean": 3.44, "sd": 0.67 }, "items": ["3", "8", "13", "18", "23", "28", "33", "38", "43"] },
+      { "key": "BFI_N", "label": "Nevroticismo", "shortLabel": "Ne", "norm": { "mean": 3.23, "sd": 0.8 }, "items": ["4", "9", "14", "19", "24", "29", "34", "39"] },
+      { "key": "BFI_O", "label": "Apertura mentale", "shortLabel": "Ap", "norm": { "mean": 3.84, "sd": 0.66 }, "items": ["5", "10", "15", "20", "25", "30", "35", "40", "41", "44"] }
+    ],
+    "items": [
+      { "id": "1", "text": "È loquace", "reverse": false, "answer": 5 },
+      { "id": "2", "text": "Tende ad trovare da ridire sugli altri", "reverse": true, "answer": 2 },
+      { "id": "3", "text": "Lavora in modo accurato", "reverse": false, "answer": 5 },
+      { "id": "4", "text": "È depressa, triste", "reverse": false, "answer": 1 },
+      { "id": "5", "text": "È originale, propone idee nuove", "reverse": false, "answer": 5 },
+      { "id": "6", "text": "È riservata", "reverse": true, "answer": 3 },
+      { "id": "7", "text": "È premurosa ed altruista con gli altri", "reverse": false, "answer": 5 },
+      { "id": "8", "text": "Può essere piuttosto sbadata", "reverse": true, "answer": 2 },
+      { "id": "9", "text": "È rilassata, gestisce bene lo stress", "reverse": true, "answer": 4 },
+      { "id": "10", "text": "Ha curiosità in molti ambiti diversi", "reverse": false, "answer": 5 },
+      { "id": "11", "text": "È piena di energia", "reverse": false, "answer": 5 },
+      { "id": "12", "text": "Attacca briga con gli altri", "reverse": true, "answer": 1 },
+      { "id": "13", "text": "È un lavoratore affidabile", "reverse": false, "answer": 5 },
+      { "id": "14", "text": "Può essere tesa", "reverse": false, "answer": 4 },
+      { "id": "15", "text": "È ingegnosa, un pensatore profondo", "reverse": false, "answer": 5 },
+      { "id": "16", "text": "Genera molto entusiasmo", "reverse": false, "answer": 4 },
+      { "id": "17", "text": "Per natura tende a perdonare", "reverse": false, "answer": 3 },
+      { "id": "18", "text": "Tende ad essere disorganizzata", "reverse": true, "answer": 2 },
+      { "id": "19", "text": "Si preoccupa molto", "reverse": false, "answer": 4 },
+      { "id": "20", "text": "Ha un’immaginazione attiva", "reverse": false, "answer": 5 },
+      { "id": "21", "text": "Tende ad essere taciturna", "reverse": true, "answer": 1 },
+      { "id": "22", "text": "Di solito si fida", "reverse": false, "answer": 3 },
+      { "id": "23", "text": "Tende ad essere pigra", "reverse": true, "answer": 2 },
+      { "id": "24", "text": "È emotivamente stabile, non si turba facilmente", "reverse": true, "answer": 4 },
+      { "id": "25", "text": "È inventiva", "reverse": false, "answer": 5 },
+      { "id": "26", "text": "Ha una personalità energica", "reverse": false, "answer": 5 },
+      { "id": "27", "text": "Può essere fredda ed emotivamente distaccata", "reverse": true, "answer": 2 },
+      { "id": "28", "text": "Persevera finché il compito è terminato", "reverse": false, "answer": 5 },
+      { "id": "29", "text": "Può essere lunatica", "reverse": false, "answer": 1 },
+      { "id": "30", "text": "Apprezza le esperienze artistiche, estetiche", "reverse": false, "answer": 2 },
+      { "id": "31", "text": "È qualche volta timida, inibita", "reverse": true, "answer": 3 },
+      { "id": "32", "text": "È premurosa e gentile pressoché con tutti", "reverse": false, "answer": 4 },
+      { "id": "33", "text": "Fa le cose efficientemente", "reverse": false, "answer": 5 },
+      { "id": "34", "text": "Rimane calma nelle situazioni tese", "reverse": true, "answer": 4 },
+      { "id": "35", "text": "Preferisce un lavoro che sia di routine", "reverse": true, "answer": 1 },
+      { "id": "36", "text": "È estroversa, socievole", "reverse": false, "answer": 4 },
+      { "id": "37", "text": "È qualche volta scortese con gli altri", "reverse": true, "answer": 2 },
+      { "id": "38", "text": "Fa dei piani e li porta a termine", "reverse": false, "answer": 5 },
+      { "id": "39", "text": "Diventa facilmente apprensiva", "reverse": false, "answer": 3 },
+      { "id": "40", "text": "Ama riflettere, giocare con le idee", "reverse": false, "answer": 5 },
+      { "id": "41", "text": "Ha pochi interessi artistici", "reverse": true, "answer": 4 },
+      { "id": "42", "text": "Ama cooperare con gli altri", "reverse": false, "answer": 4 },
+      { "id": "43", "text": "È facilmente distratta", "reverse": true, "answer": 3 },
+      { "id": "44", "text": "Ha una sensibilità raffinata per l’arte, la musica o la letteratura", "reverse": false, "answer": 1 }
+    ]
+  },
+  "expected": {
+    "spatial": [
+      { "key": "QAS_ANX", "score": 17, "z": -0.48, "level": "Nella media" },
+      { "key": "QACO_EXPLORE", "score": 29, "z": 2.17, "level": "Molto alto" },
+      { "key": "QACO_FAMILIAR", "score": 9, "z": -1.47, "level": "Moderatamente basso" },
+      { "key": "QOS_SODS", "score": 21, "z": 1.03, "level": "Moderatamente alto" },
+      { "key": "QOS_SV", "score": 18, "z": 1.56, "level": "Molto alto" },
+      { "key": "QOS_PC", "score": 8, "z": 0.16, "level": "Nella media" }
+    ],
+    "bigFive": [
+      { "key": "BFI_E", "score": 4.25, "z": 1.32, "level": "Moderatamente alto" },
+      { "key": "BFI_A", "score": 4, "z": 0.39, "level": "Nella media" },
+      { "key": "BFI_C", "score": 4.44, "z": 1.5, "level": "Molto alto" },
+      { "key": "BFI_N", "score": 2.375, "z": -1.07, "level": "Moderatamente basso" },
+      { "key": "BFI_O", "score": 4, "z": 0.24, "level": "Nella media" }
+    ]
+  }
+}
