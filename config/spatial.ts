@@ -6,7 +6,8 @@ export type SpatialAnswers = Record<QuestionnaireKey, Record<SpatialItemId, numb
 export type BigFiveAnswers = Record<string, number | undefined>;
 export type SubjectData = { identifier: string; gender: string; age: string; profession: string };
 export type DeepDive = { observedData: string; direction: string; question: string; method: string };
-export type AnalysisData = { descriptions: Record<string, string>; relationship: string; deepDive: DeepDive };
+export type RelationshipNotes = { convergences: string; divergences: string; hypotheses: string };
+export type AnalysisData = { descriptions: Record<string, string>; relationship: string; relationshipNotes: RelationshipNotes; deepDive: DeepDive };
 
 export type DataItem = { id: string; label?: string; text: string; reverse: boolean; answer: number; moodle?: string; stem?: string };
 export type DataFactor = { key: string; label: string; shortLabel: string; items: string[]; norm: { mean: number; sd: number } };
@@ -25,4 +26,11 @@ export function defaultBigFiveAnswers(): BigFiveAnswers {
 export function emptySpatialAnswers(): SpatialAnswers {
   return Object.fromEntries(questionnaireKeys.map((key) => [key, Object.fromEntries(DATA.questionnaires[key].items.map((item) => [item.id, undefined]))])) as SpatialAnswers;
 }
-export function emptyAnalysis(): AnalysisData { return { descriptions: {}, relationship: "", deepDive: { observedData: "", direction: "", question: "", method: "" } }; }
+export function emptyAnalysis(): AnalysisData {
+  return {
+    descriptions: {},
+    relationship: "",
+    relationshipNotes: { convergences: "", divergences: "", hypotheses: "" },
+    deepDive: { observedData: "", direction: "", question: "", method: "" },
+  };
+}

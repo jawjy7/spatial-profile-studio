@@ -10,7 +10,7 @@ const s = StyleSheet.create({
   title: { fontSize: 21, marginBottom: 4, color: "#376d68" }, sub: { fontSize: 9, color: "#6f7a7d", marginBottom: 12 },
   section: { marginTop: 14, marginBottom: 6, fontSize: 12, color: "#376d68" }, subSection: { marginTop: 8, marginBottom: 3, fontSize: 9.5, color: "#376d68" },
   table: { display: "flex", width: "100%", borderTop: "1pt solid #d9dfe0", borderLeft: "1pt solid #d9dfe0" }, row: { flexDirection: "row" }, cell: { padding: 4, borderRight: "1pt solid #d9dfe0", borderBottom: "1pt solid #d9dfe0", flex: 1 }, head: { backgroundColor: "#edf4f1", color: "#376d68", fontSize: 7.5 },
-  p: { lineHeight: 1.25, marginBottom: 4 }, small: { color: "#6f7a7d", fontSize: 7.5, lineHeight: 1.25 }, chart: { marginTop: 5, padding: 8, border: "1pt solid #d9dfe0" }, warning: { marginTop: 14, padding: 8, backgroundColor: "#fff0ee", borderLeft: "3pt solid #c56d5c" }, warningText: { color: "#a54d42", fontSize: 7.5, lineHeight: 1.35 }, block: { marginBottom: 6 }, deep: { marginBottom: 8 }, deepLabel: { fontSize: 7.5, color: "#376d68", marginBottom: 1 },
+  p: { lineHeight: 1.25, marginBottom: 4 }, small: { color: "#6f7a7d", fontSize: 7.5, lineHeight: 1.25 }, chart: { marginTop: 5, padding: 8, border: "1pt solid #d9dfe0" }, relationshipMatrix: { marginTop: 5, padding: 6, border: "1pt solid #d9dfe0" }, relationshipRow: { flexDirection: "row" }, relationshipCell: { flex: 1, minHeight: 25, padding: 4, borderRight: "1pt solid #fff", borderBottom: "1pt solid #fff", fontSize: 6.5, textAlign: "center" }, relationshipLabel: { flex: 1.2, textAlign: "left", backgroundColor: "#edf4f1", color: "#376d68" }, relationshipHeader: { backgroundColor: "#edf4f1", color: "#376d68", fontSize: 6.5 }, warning: { marginTop: 14, padding: 8, backgroundColor: "#fff0ee", borderLeft: "3pt solid #c56d5c" }, warningText: { color: "#a54d42", fontSize: 7.5, lineHeight: 1.35 }, block: { marginBottom: 6 }, deep: { marginBottom: 8 }, deepLabel: { fontSize: 7.5, color: "#376d68", marginBottom: 1 },
 });
 
 const spatialColors: Record<string, string> = { QAS: "#cf765f", QACO: "#6d9a93", QOS: "#426f69" };
@@ -32,11 +32,27 @@ function ResultsTable({ results }: { results: FactorResult[] }) {
 
 function ManualText({ value }: { value: string }) { return value.trim() ? <Text style={s.p}>{value}</Text> : null; }
 
+function relationshipCellStyle(spatialZ: number, bigFiveZ: number) {
+  const difference = Math.abs(spatialZ - bigFiveZ);
+  const proximity = Math.max(0, 1 - difference / 3);
+  const oppositeDirection = spatialZ * bigFiveZ < 0 && Math.abs(spatialZ) > 0.25 && Math.abs(bigFiveZ) > 0.25;
+  return { backgroundColor: oppositeDirection ? `rgba(197,109,92,${0.12 + Math.min(0.38, difference / 3 * 0.38)})` : `rgba(93,140,135,${0.1 + proximity * 0.42})` };
+}
+
+function RelationshipMatrix({ spatial, bigFive }: { spatial: FactorResult[]; bigFive: FactorResult[] }) {
+  return <View style={s.relationshipMatrix} wrap={false}>
+    <View style={s.relationshipRow}><Text style={[s.relationshipCell, s.relationshipLabel, s.relationshipHeader]}>Spaziali / Big Five</Text>{bigFive.map((result) => <Text key={result.key} style={[s.relationshipCell, s.relationshipHeader]}>{result.shortLabel}{"\n"}{result.z.toFixed(2)}</Text>)}</View>
+    {spatial.map((spatialResult) => <View style={s.relationshipRow} key={spatialResult.key}><Text style={[s.relationshipCell, s.relationshipLabel]}>{spatialResult.shortLabel}{"\n"}{spatialResult.z.toFixed(2)}</Text>{bigFive.map((bigFiveResult) => <Text key={`${spatialResult.key}-${bigFiveResult.key}`} style={[s.relationshipCell, relationshipCellStyle(spatialResult.z, bigFiveResult.z)]}>{(spatialResult.z - bigFiveResult.z >= 0 ? "+" : "")}{(spatialResult.z - bigFiveResult.z).toFixed(2)}</Text>)}</View>)}
+    <Text style={s.small}>Cella = z spaziale − z Big Five. Più vicino a zero = profili z più vicini; corallo = direzioni opposte. Non è una correlazione statistica.</Text>
+  </View>;
+}
+
 export function ReportDocument({ subject, spatial, bigFive, analysis, city, date }: { subject: SubjectData; spatial: FactorResult[]; bigFive: FactorResult[]; analysis: AnalysisData; city: string; date: string }) {
   const all = [...spatial, ...bigFive];
   const spatialGroups = ["QAS", "QACO", "QOS"];
   const described = spatial.filter((result) => analysis.descriptions[result.key]?.trim());
   const hasDeep = Object.values(analysis.deepDive).some((value) => value.trim());
+  const hasRelationshipNotes = Object.values(analysis.relationshipNotes).some((value) => value.trim());
   return <Document title="Spatial Profile Studio · Report">
     <Page size="A4" style={s.page}>
       <Text style={s.title}>Profilo delle competenze spaziali</Text><Text style={s.sub}>Spatial Profile Studio · {date}</Text>
@@ -44,7 +60,7 @@ export function ReportDocument({ subject, spatial, bigFive, analysis, city, date
       <Text style={s.section}>2. Risultati quantitativi</Text><ResultsTable results={all} />
       <Text style={s.section}>3. Profilo dei questionari spaziali</Text><View style={s.chart}><ChartSvg results={spatial} /><Text style={s.small}>I punteggi sono punti z calcolati rispetto al campione normativo di 20-29 anni.</Text></View>
       {described.length > 0 && <><Text style={s.section}>4. Descrizione del profilo</Text>{spatialGroups.map((group) => { const groupResults = described.filter((result) => result.questionnaire === group); return groupResults.length ? <View key={group} style={s.block}><Text style={s.subSection}>{group}</Text>{groupResults.map((result) => <View key={result.key}><Text style={s.p}>{result.label} · punteggio {result.score.toFixed(0)} · z {result.z.toFixed(2)} · {result.level}</Text><ManualText value={analysis.descriptions[result.key] || ""} /></View>)}</View> : null; })}</>}
-      <Text style={s.section}>5. Relazione tra questionari spaziali e Big Five</Text><Text style={s.subSection}>Risultati Big Five</Text><ResultsTable results={bigFive} /><View style={s.chart}><ChartSvg results={all} /><Text style={s.small}>Confronto dei punti z dei sei fattori spaziali e delle cinque dimensioni Big Five.</Text></View><ManualText value={analysis.relationship} />
+      <Text style={s.section}>5. Relazione tra questionari spaziali e Big Five</Text><Text style={s.subSection}>Risultati Big Five</Text><ResultsTable results={bigFive} /><View style={s.chart}><ChartSvg results={all} /><Text style={s.small}>Confronto dei punti z dei sei fattori spaziali e delle cinque dimensioni Big Five.</Text></View><Text style={s.subSection}>Mappa di prossimità dei punti z</Text><RelationshipMatrix spatial={spatial} bigFive={bigFive} /><ManualText value={analysis.relationship} />{hasRelationshipNotes && <><Text style={s.subSection}>Note manuali di lettura</Text><Text style={s.deepLabel}>Convergenze osservate</Text><ManualText value={analysis.relationshipNotes.convergences} /><Text style={s.deepLabel}>Divergenze e cautele</Text><ManualText value={analysis.relationshipNotes.divergences} /><Text style={s.deepLabel}>Ipotesi da verificare</Text><ManualText value={analysis.relationshipNotes.hypotheses} /></>}
       {hasDeep && <><Text style={s.section}>6. Approfondimenti e strumenti proposti</Text><Text style={s.subSection}>Dati osservati</Text><ManualText value={analysis.deepDive.observedData} /><Text style={s.subSection}>Direzione di indagine</Text><ManualText value={analysis.deepDive.direction} /><Text style={s.subSection}>Domanda specifica</Text><ManualText value={analysis.deepDive.question} /><Text style={s.subSection}>Metodo adeguato e motivazione</Text><ManualText value={analysis.deepDive.method} /></>}
       <View style={s.warning}><Text style={s.warningText}>NOTA METODOLOGICA — I risultati non costituiscono una diagnosi clinica. L. è un soggetto/partecipante di un’attività didattica. I punteggi standard sono calcolati rispetto al campione normativo di 20-29 anni (De Beni et al., 2014) per i questionari spaziali e rispetto ai valori normativi forniti dal corso per il Big Five. I risultati devono essere interpretati considerando il contesto, i limiti dello strumento e ulteriori informazioni.</Text></View>
     </Page>
