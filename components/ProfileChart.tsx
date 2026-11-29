@@ -35,33 +35,28 @@ function Chart({ results, title, mixed = false }: { results: FactorResult[]; tit
 export function SpatialChart({ results }: { results: FactorResult[] }) { return <Chart results={results} />; }
 export function ComparisonChart({ results }: { results: FactorResult[] }) { return <Chart results={results} mixed title="Confronto tra questionari spaziali e Big Five" />; }
 
-function proximityStyle(spatialZ: number, bigFiveZ: number) {
-  const difference = Math.abs(spatialZ - bigFiveZ);
-  const proximity = Math.max(0, 1 - difference / 3);
-  const oppositeDirection = spatialZ * bigFiveZ < 0 && Math.abs(spatialZ) > 0.25 && Math.abs(bigFiveZ) > 0.25;
-  return {
-    backgroundColor: oppositeDirection
-      ? `rgba(197, 109, 92, ${0.12 + Math.min(0.38, difference / 3 * 0.38)})`
-      : `rgba(93, 140, 135, ${0.10 + proximity * 0.42})`,
-    color: proximity > 0.52 ? "#244b47" : "#5b4b43",
-  };
+function zLabel(z: number) { return `${z >= 0 ? "+" : ""}${z.toFixed(2)}`; }
+
+function DotPlotRow({ result, color }: { result: FactorResult; color: string }) {
+  const position = `${((Math.max(-3, Math.min(3, result.z)) + 3) / 6) * 100}%`;
+  return <div className="dotplot-row">
+    <div className="dotplot-label"><b>{result.shortLabel}</b><span>{result.label}</span></div>
+    <div className="dotplot-track" aria-label={`${result.label}: punto z ${zLabel(result.z)}, livello ${result.level}`}>
+      <i className="dotplot-boundary boundary-neg15" /><i className="dotplot-boundary boundary-neg1" /><i className="dotplot-boundary boundary-zero" /><i className="dotplot-boundary boundary-pos1" /><i className="dotplot-boundary boundary-pos15" />
+      <span className="dotplot-value" style={{ left: `clamp(2%, ${position}, 98%)`, color }}>{zLabel(result.z)}</span>
+      <i className="dotplot-dot" style={{ left: `clamp(2%, ${position}, 98%)`, backgroundColor: color }} />
+    </div>
+  </div>;
 }
 
 export function RelationshipChart({ spatial, bigFive }: { spatial: FactorResult[]; bigFive: FactorResult[] }) {
-  return <div className="relationship-chart">
-    <div className="chart-title">Mappa di prossimità dei punti z</div>
-    <p className="relationship-intro">La matrice aiuta a individuare dove i punteggi standardizzati hanno una direzione e un livello simili. Non rappresenta una correlazione statistica: la relazione va verificata nel contesto e annotata manualmente.</p>
-    <div className="relationship-table-wrap">
-      <table className="relationship-table">
-        <thead><tr><th>Fattori spaziali</th>{bigFive.map((result) => <th key={result.key}><span>{result.shortLabel}</span><small>{result.z.toFixed(2)}</small></th>)}</tr></thead>
-        <tbody>{spatial.map((spatialResult) => <tr key={spatialResult.key}>
-          <th><span>{spatialResult.shortLabel}</span><small>{spatialResult.z.toFixed(2)}</small></th>
-          {bigFive.map((bigFiveResult) => <td key={`${spatialResult.key}-${bigFiveResult.key}`} style={proximityStyle(spatialResult.z, bigFiveResult.z)} title={`${spatialResult.label} · ${bigFiveResult.label}: differenza z ${(spatialResult.z - bigFiveResult.z).toFixed(2)}`}>
-            {(spatialResult.z - bigFiveResult.z >= 0 ? "+" : "")}{(spatialResult.z - bigFiveResult.z).toFixed(2)}
-          </td>)}
-        </tr>)}</tbody>
-      </table>
-    </div>
-    <div className="relationship-legend"><span><i className="legend-swatch close" /> valori z più vicini</span><span><i className="legend-swatch opposite" /> direzioni opposte</span><span>cella = z spaziale − z Big Five</span></div>
+  const groups = ["QAS", "QACO", "QOS"];
+  return <div className="dotplot-chart">
+    <div className="chart-title">Confronto tra questionari spaziali e Big Five</div>
+    <p className="dotplot-intro">Punto z dei singoli fattori su una scala comune da −3 a +3. Le bande di sfondo corrispondono ai cinque livelli riportati nella tabella dei risultati.</p>
+    <div className="dotplot-axis-spacer" /><div className="dotplot-axis"><span>−3</span><span>−1,5</span><span>−1</span><span>0</span><span>+1</span><span>+1,5</span><span>+3</span></div>
+    {groups.map((group) => <section key={group} className="dotplot-group"><h4><i style={{ backgroundColor: spatialColors[group] }} />{group} · {group === "QAS" ? "Abilità spaziali" : group === "QACO" ? "Abilità di orientamento" : "Orientamento spaziale"}</h4>{spatial.filter((result) => result.questionnaire === group).map((result) => <DotPlotRow key={result.key} result={result} color={spatialColors[group]} />)}</section>)}
+    <section className="dotplot-group dotplot-big-five"><h4><i style={{ backgroundColor: bigFiveColor }} />Big Five</h4>{bigFive.map((result) => <DotPlotRow key={result.key} result={result} color={bigFiveColor} />)}</section>
+    <div className="dotplot-note">Le aree più chiare rappresentano rispettivamente: molto basso, basso, nella media, alto e molto alto. Il grafico descrive il profilo di questo soggetto e non costituisce una correlazione statistica tra questionari.</div>
   </div>;
 }
