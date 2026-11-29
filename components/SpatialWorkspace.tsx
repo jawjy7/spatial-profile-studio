@@ -14,12 +14,20 @@ type Results = ReturnType<typeof calculateAllResults>;
 function loadJson<T>(key: string, fallback: T): T { if (typeof window === "undefined") return fallback; try { const value = localStorage.getItem(key); return value ? JSON.parse(value) as T : fallback; } catch { return fallback; } }
 function normalizeAnalysis(value: Partial<AnalysisData> | null | undefined): AnalysisData {
   const fallback = emptyAnalysis();
+  const savedText = [
+    ...Object.values(value?.descriptions || {}),
+    value?.relationship || "",
+    ...Object.values(value?.relationshipNotes || {}),
+    ...Object.values(value?.deepDive || {}),
+  ].some((text) => text.trim());
+  const source = value && (value.presetVersion === 3 || savedText) ? value : fallback;
   return {
     ...fallback,
-    ...value,
-    descriptions: { ...fallback.descriptions, ...(value?.descriptions || {}) },
-    relationshipNotes: { ...fallback.relationshipNotes, ...(value?.relationshipNotes || {}) },
-    deepDive: { ...fallback.deepDive, ...(value?.deepDive || {}) },
+    ...source,
+    presetVersion: 3,
+    descriptions: { ...fallback.descriptions, ...(source?.descriptions || {}) },
+    relationshipNotes: { ...fallback.relationshipNotes, ...(source?.relationshipNotes || {}) },
+    deepDive: { ...fallback.deepDive, ...(source?.deepDive || {}) },
   };
 }
 function textForItem(item: DataItem) { return item.stem ? `${item.stem} ${item.text}` : item.text; }
